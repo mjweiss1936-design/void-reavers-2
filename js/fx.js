@@ -4,7 +4,7 @@ import { TAU, V, rnd, clamp, randDir, rng } from './util.js';
 
 function quads(y0) { const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, y0, 0, 1, y0, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.instanceCount = 0; return g; }
 const attr = (g, name, n, k) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(n * k), k); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(name, a); return a; };
-const ADD = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor };
+const ADD = { side: THREE.DoubleSide, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor };
 
 const CAPSULE = `
 void capsule(vec3 A,vec3 B,float wa,float wb,out vec3 P,out float w){float t=position.y;P=mix(A,B,t);w=max(mix(wa,wb,t),-P.z*uPx);
@@ -19,7 +19,7 @@ export class Streaks {
     const m = new THREE.ShaderMaterial({ ...ADD, uniforms: this.u, vertexShader: `attribute vec4 aA,aB;attribute vec3 aC,aD;varying vec4 q;varying vec3 vC;uniform float uPx;${CAPSULE}
 void main(){vec3 A=(viewMatrix*vec4(aA.xyz,1.)).xyz,B=(viewMatrix*vec4(aB.xyz,1.)).xyz;const float N=-1.2;if(A.z>N&&B.z>N){gl_Position=vec4(2.,2.,2.,1.);return;}
 if(A.z>N)A=mix(A,B,(N-A.z)/(B.z-A.z));else if(B.z>N)B=mix(B,A,(N-B.z)/(A.z-B.z));vec3 P;float w;capsule(A,B,aA.w,aB.w,P,w);vC=mix(aC,aD,position.y);gl_Position=projectionMatrix*vec4(P,1.);}`,
-      fragmentShader: `varying vec4 q;varying vec3 vC;${CAPFRAG}void main(){float r=capR(),g=max(0.,1.-r);vec3 c=vC*(g*g*.75+smoothstep(.5,.1,r)*.8);c+=max(vC.r,max(vC.g,vC.b))*smoothstep(.3,.02,r)*.6;gl_FragColor=vec4(c,0.);}` });
+      fragmentShader: `varying vec4 q;varying vec3 vC;${CAPFRAG}void main(){float r=capR(),g=max(0.,1.-r);vec3 c=vC*(g*g*.75+smoothstep(.5,.1,r)*.8);c+=max(vC.r,max(vC.g,vC.b))*smoothstep(.3,.02,r)*.6;gl_FragColor=vec4(c,smoothstep(.05,.75,g)*min(1.,max(vC.r,max(vC.g,vC.b)))*.8);}` });
     this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = 6; scene.add(this.mesh);
   }
   begin() { this.n = 0; }
@@ -80,10 +80,27 @@ export class Debris {
 export class Dust {
   constructor(scene, n) { const g = quads(0), a = attr(g, 'iR', n, 4); for (let i = 0; i < n * 4; i++) a.array[i] = Math.random(); g.instanceCount = n; this.u = { uO: { value: V() }, uV: { value: V() }, uC: { value: new THREE.Color('#9fc4e8') }, uPx: { value: 0.001 }, uK: { value: 1 } };
     const m = new THREE.ShaderMaterial({ ...ADD, uniforms: this.u, vertexShader: `attribute vec4 iR;varying vec4 q;varying float vA;uniform vec3 uO,uV;uniform float uPx;${CAPSULE}
-void main(){const float S=420.;vec3 p=(fract(iR.xyz-uO)-.5)*S;vec3 A=mat3(viewMatrix)*p,B=mat3(viewMatrix)*(p+uV*.045);if(A.z>-3.||B.z>-3.){gl_Position=vec4(2.,2.,2.,1.);return;}vec3 P;float w;float k=.05+.12*iR.w*iR.w;capsule(A,B,k,k,P,w);float l=length(p);vA=smoothstep(S*.5,S*.28,l)*smoothstep(3.,16.,-A.z)*(.3+.7*iR.w);gl_Position=projectionMatrix*vec4(P,1.);}`,
-      fragmentShader: `varying vec4 q;varying float vA;uniform vec3 uC;uniform float uK;${CAPFRAG}void main(){float g=max(0.,1.-capR());gl_FragColor=vec4(uC*g*vA*uK,0.);}` });
+void main(){const float S=420.;vec3 p=(fract(iR.xyz-uO)-.5)*S;vec3 A=mat3(viewMatrix)*p,B=mat3(viewMatrix)*(p+uV*.13);if(A.z>-3.||B.z>-3.){gl_Position=vec4(2.,2.,2.,1.);return;}vec3 P;float w;float k=.16+.42*iR.w*iR.w;capsule(A,B,k,k,P,w);float l=length(p);vA=smoothstep(S*.5,S*.28,l)*smoothstep(3.,16.,-A.z)*(.8+1.3*iR.w);gl_Position=projectionMatrix*vec4(P,1.);}`,
+      fragmentShader: `varying vec4 q;varying float vA;uniform vec3 uC;uniform float uK;${CAPFRAG}void main(){float g=max(0.,1.-capR());gl_FragColor=vec4(uC*g*vA*uK,g*g*min(1.,vA*uK)*.35);}` });
     this.S = 420; this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = 5; scene.add(this.mesh); }
   tick(cam, vel) { const S = this.S, o = this.u.uO.value, f = x => ((x / S) % 1 + 1) % 1; o.set(f(cam.x), f(cam.y), f(cam.z)); this.u.uV.value.copy(vel); }
+}
+
+// Wreckage from the last war, tumbling past on every side. It wraps round you, so there's always some coming.
+export class Junk {
+  constructor(scene, n) { const box = (x, y, z) => new THREE.BoxGeometry(x, y, z), geos = [box(1, 0.12, 1.5), new THREE.CylinderGeometry(0.22, 0.22, 2.4, 7), box(1, 0.8, 0.9), new THREE.IcosahedronGeometry(0.8, 0)], mat = new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0.15, flatShading: true, emissive: '#2a3040' }), c = new THREE.Color(), tint = ['#9aa6b8', '#7e8796', '#b0603a', '#8d3040', '#c9b48a']; this.S = 620; this.M = new THREE.Matrix4(); this.q = new THREE.Quaternion(); this.s = V(); this.p = V();
+    this.sets = geos.map(g => { const m = new THREE.InstancedMesh(g, mat, n), l = []; for (let i = 0; i < n; i++) { l.push({ p: V(Math.random(), Math.random(), Math.random()).multiplyScalar(this.S), a: randDir(V()), r: rnd(0, TAU), w: rnd(0.3, 2.2), s: 1.2 + 7.5 * Math.random() ** 2.2 }); m.setColorAt(i, c.set(tint[i % 5]).multiplyScalar(rnd(0.6, 1.2))); } m.frustumCulled = false; scene.add(m); return { m, l }; }); }
+  tick(cam, dt, on) { const S = this.S, H = S / 2, f = x => ((x + H) % S + S) % S - H, p = this.p; for (const { m, l } of this.sets) { m.visible = on; if (!on) continue; for (let i = 0; i < l.length; i++) { const o = l[i]; o.r += o.w * dt; p.set(f(o.p.x - cam.x), f(o.p.y - cam.y), f(o.p.z - cam.z)); const d = p.length(), near = 13 + o.s * 1.5; if (d < near) p.multiplyScalar(near / Math.max(d, 0.1)); const k = o.s * clamp((H - d) / 90); m.setMatrixAt(i, this.M.compose(p.add(cam), this.q.setFromAxisAngle(o.a, o.r), this.s.setScalar(k))); } m.instanceMatrix.needsUpdate = true; } }
+}
+
+// Wisps of nebula you fly through
+export class Clouds {
+  constructor(scene, n) { const g = quads(-1), a = attr(g, 'iR', n, 4), b = attr(g, 'iS', n, 4); for (let i = 0; i < n * 4; i++) { a.array[i] = Math.random(); b.array[i] = Math.random(); } g.instanceCount = n; this.u = { uO: { value: V() }, uT: { value: 0 }, tN: { value: noiseTex() }, c0: { value: new THREE.Color() }, c1: { value: new THREE.Color() }, c2: { value: new THREE.Color() } };
+    const m = new THREE.ShaderMaterial({ ...ADD, uniforms: this.u, vertexShader: `attribute vec4 iR,iS;varying vec2 q;varying vec4 vC;varying vec2 vO;uniform vec3 uO,c0,c1,c2;const float S=1150.;
+void main(){vec3 p=(fract(iR.xyz-uO)-.5)*S;float l=length(p),s=60.+150.*iS.x*iS.x;vec4 m=vec4(mat3(viewMatrix)*p,1.);float r=iS.y*6.28,c=cos(r),n=sin(r);m.xy+=mat2(c,n,-n,c)*position.xy*vec2(s*1.5,s);q=position.xy;vO=iS.zw*9.;vec3 k=iR.w<.4?c0:iR.w<.72?c1:c2;vC=vec4(k,smoothstep(S*.5,S*.3,l)*smoothstep(15.,130.,-m.z));if(vC.a<.004){gl_Position=vec4(2.,2.,2.,1.);return;}gl_Position=projectionMatrix*m;}`,
+      fragmentShader: `varying vec2 q;varying vec4 vC;varying vec2 vO;uniform sampler2D tN;uniform float uT;void main(){float r=dot(q,q);if(r>1.)discard;float n=texture2D(tN,q*.3+vO+uT*.004).r*.6+texture2D(tN,q*.8+vO.yx).r*.4;float d=smoothstep(.22,.7,n)*(1.-r)*(1.-r)*vC.a;gl_FragColor=vec4(vC.rgb*d*(.5+n*.7),d*.4);}` });
+    this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = 4; scene.add(this.mesh); }
+  tick(cam, t, on, sky) { this.mesh.visible = on; if (!on) return; const S = 1150, f = x => ((x / S) % 1 + 1) % 1; this.u.uO.value.set(f(cam.x), f(cam.y), f(cam.z)); this.u.uT.value = t; if (this.sky !== sky) { this.sky = sky; [sky.a, sky.b, sky.c].forEach((c, i) => this.u['c' + i].value.set(c).convertLinearToSRGB().multiplyScalar(1)); for (let i = 0; i < 3; i++) { const c = this.u['c' + i].value, m = Math.max(c.r, c.g, c.b, 0.01); c.multiplyScalar(0.6 / m); } } }
 }
 
 // The jump: a tunnel of torn light drawn over the window

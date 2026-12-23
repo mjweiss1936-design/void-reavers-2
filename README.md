@@ -27,9 +27,9 @@ Checkpoints are saved, so you can stop and carry on later.
 | Boost / brake | BOOST / BRAKE | Shift / X |
 | Pause | top right | P or Esc |
 
-Keep your thumb on FIRE and slide it to another button to do both at once. The pause menu has auto-fire and inverted pitch. On an iPhone, Share → Add to Home Screen gives you the full screen.
+One tap of FIRE is one blast, and one blast kills most reavers from a long way off. The pause menu has inverted pitch. On an iPhone, Share → Add to Home Screen gives you the full screen.
 
-Your lasers can't hurt a gunship until its purple shield is down: crack it with a missile. Wardens (blue) shoot missiles out of the air: use lasers.
+A gunship's purple shield soaks up several blasts; one missile cracks it at once. Wardens (blue) shoot missiles out of the air: use lasers.
 
 ## Run it locally
 
@@ -55,4 +55,4 @@ Then open http://localhost:8000. Three.js loads from a CDN, so you need to be on
 | `js/fx.js` | Bolts, trails, explosions, debris, hyperspace |
 | `js/input.js` | Touch, mouse and keyboard |
 | `js/comms.js` | The radio |
-| `js/cast.js`, `js/vr-audio.js` | Portraits, lines, music and sound from the first Void Reavers |
+| `js/cast.js`, `js/vr-audio.js` | Portraits, lines and sound effects from the first Void Reavers, and a new score |

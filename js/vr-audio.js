@@ -116,124 +116,81 @@ function pipe(t,f,v,o){ const g=vca(t,.12*v,.002,.9,o);   // a deep boom of meta
 // every song has a "base" layer that always plays and a "hot" layer that swells in while reavers are close
 const CH={m:[0,3,7],M:[0,4,7]};
 const notes=a=>{ const o={}; for(const [p,m,l] of a) o[p]=[m,l]; return o; };   // [[step,midi,len]] -> lookup by step
-const PLAY_PROG=[[45,'m'],[41,'M'],[48,'M'],[43,'M'],[45,'m'],[41,'M'],[43,'M'],[40,'M']];   // Am F C G · Am F G E
-const PLAY_MEL=[
-  [[0,76,4],[4,81,2],[6,79,2],[8,76,4],[12,74,2],[14,72,2]], [[0,72,4],[4,69,4],[8,72,2],[10,74,2],[12,76,4]],
-  [[0,79,6],[6,76,2],[8,72,4],[12,76,2],[14,79,2]],          [[0,74,4],[4,71,4],[8,74,2],[10,79,6]],
-  [[0,76,4],[4,81,2],[6,83,2],[8,84,4],[12,83,2],[14,81,2]], [[0,81,6],[6,79,2],[8,77,4],[12,76,2],[14,77,2]],
-  [[0,79,4],[4,74,4],[8,79,2],[10,81,2],[12,83,4]],          [[0,80,8],[8,76,4],[12,71,4]]].map(notes);
-const BOSS_PROG=[[38,'m'],[46,'M'],[43,'m'],[45,'M'],[38,'m'],[39,'M'],[36,'M'],[45,'M']];   // Dm Bb Gm A · Dm Eb C A
-const BOSS_MEL=[
-  [[0,81,8],[8,77,8]], [[0,77,6],[6,74,2],[8,74,8]], [[0,79,8],[8,82,8]], [[0,81,12],[12,85,4]],
-  [[0,86,8],[8,84,4],[12,81,4]], [[0,82,8],[8,79,8]], [[0,79,6],[6,76,2],[8,72,8]], [[0,73,8],[8,76,4],[12,81,4]]].map(notes);
-const MENU_PROG=[[45,[0,3,7,10,14]],[41,[0,4,7,11,14]],[38,[0,3,7,10,14]],[40,[0,3,7,10,12]]];   // Am9 Fmaj9 Dm9 Em7
-const ARP=[0,1,2,3,2,1,4,3,0,1,2,3,5,4,3,1], RIFF=[0,2,1,2,0,2,1,2,0,2,1,2,3,2,1,2];
-const ROLL=[0,0,12,0,0,0,12,0,0,0,12,0,0,12,7,12], BROLL=[0,0,12,0,0,0,12,0,0,0,12,0,0,12,0,12];
-// Grid: the second dogfight track, and the grim one: a last stand. 150 bpm in E minor, every chord minor but the last, Em Em Cm Cm
-// Am Fm Em B: the Cm and the Fm are the dark turns, and the B drags it back home. A bass bouncing octaves on every sixteenth, a
-// pedal-tone arp racing over it, kicks on every beat and stabs between them. Second time round: low horns on the melody, a low choir
-// and timpani. In a fight: claps, open hats, alien chatter, and an FM voice on the melody, low and grinding
-const GRID_PROG=[[40,'m'],[40,'m'],[36,'m'],[36,'m'],[45,'m'],[41,'m'],[40,'m'],[35,'M']];   // Em Em Cm Cm Am Fm Em B
-const GRID_ARP=[0,3,0,4,0,5,0,6,0,5,0,4,0,3,1,2];   // (the root between each climbing note)
-const GRID_MEL=[
-  [[0,64,4],[4,67,2],[6,66,2],[8,64,4],[12,59,4]],  [[0,67,4],[4,69,2],[6,71,2],[8,72,4],[12,71,4]],
-  [[0,72,4],[4,75,4],[8,74,2],[10,72,2],[12,67,4]], [[0,68,6],[6,67,2],[8,63,8]],
-  [[0,69,4],[4,72,4],[8,76,4],[12,74,2],[14,72,2]], [[0,72,4],[4,68,4],[8,65,8]],
-  [[0,64,4],[4,67,4],[8,71,4],[12,76,4]],           [[0,75,6],[6,74,2],[8,75,4],[12,71,4]]].map(notes);   // (the D grinding on the D sharp over the B: the last twist before it comes home)
-// Homecoming: the anthem for the end of the war. A hymn in D major at a slow march, solemn first time through (bells over pads,
-// a deep note under every chord, a soft timpani) and then lifted up (brass with a harmony under it, voices, timpani and snare rolls).
-// The Gm in each phrase is the bittersweet part: not everyone came home
-const ANTHEM_PROG=[[50,'M',38],[47,'m',35],[43,'M',31],[45,'M',33],[50,'M',42],[43,'M',31],[43,'m',31],[45,'M',33]];   // D Bm G A · D/F# G Gm A (chord root, quality, bass note)
-const ANTHEM_MEL=[
-  [[0,74,8],[8,69,4],[12,66,4]], [[0,71,6],[6,73,2],[8,74,8]], [[0,76,4],[4,74,4],[8,71,4],[12,67,4]], [[0,69,12],[12,73,4]],
-  [[0,69,4],[4,74,4],[8,78,8]],  [[0,76,6],[6,74,2],[8,71,8]], [[0,70,8],[8,69,4],[12,67,4]],             [[0,69,8],[8,73,8]]].map(notes);
-const chordBelow=(m,cr,c)=>{ for(let d=3;d<=9;d++){ const x=m-d; if(c.some(k=>((x-cr-k)%12+12)%12===0)) return x; } return m-12; };   // (the harmony: the chord's next note down, a third to a sixth below)
-// Raid: the fights on foot. A covert operation that goes loud: D minor at 100 bpm, Dm Dm Bb Gm Dm Dm Eb A (the Eb is the menace,
-// the A the tension). It builds every four bars: a low pulse, a dark pad, ticking and a sonar ping; then hammered metal in threes;
-// then kick, snare and the pulse in sixteenths; then grim horns, a low choir and girders booming. With boarders close it goes
-// frantic on top of that: sixteenth hats, snare rolls, extra anvils, timpani
-const RAID_PROG=[[38,'m'],[38,'m'],[46,'M'],[43,'m'],[38,'m'],[38,'m'],[39,'M'],[45,'M']];   // Dm Dm Bb Gm Dm Dm Eb A
-const RAID_OST=[0,0,12,0,0,0,7,0,0,0,12,0,0,7,12,7];   // (the bass ostinato, on the chord's root)
-const RAID_ANV={0:62,3:64,6:60,8:62,11:64,14:60};   // the metal, three-three-two twice a bar, and its pitch
-const RAID_MEL=[
-  [[0,62,8],[8,65,4],[12,64,4]], [[0,62,12],[12,57,4]], [[0,58,8],[8,62,4],[12,65,4]], [[0,67,8],[8,65,4],[12,62,4]],
-  [[0,69,8],[8,67,4],[12,65,4]], [[0,65,8],[8,64,8]],   [[0,63,8],[8,67,4],[12,70,4]], [[0,69,8],[8,73,4],[12,69,4]]].map(notes);
+// The Void Reavers 2 score. One tune runs through it, Halcyon's theme (a leap up a fifth, then a fall): in D minor in the
+// dogfight, slow on bells in the menu, and in D major at the end, when it finally comes home.
+const THEME_PROG=[[38,'m'],[34,'M'],[41,'M'],[36,'M'],[38,'m'],[34,'M'],[43,'m'],[45,'M']];   // Dm Bb F C Dm Bb Gm A
+const THEME=[
+  [[0,74,4],[4,81,6],[10,79,2],[12,77,4]], [[0,77,6],[6,76,2],[8,74,8]], [[0,72,4],[4,77,4],[8,81,6],[14,79,2]], [[0,79,8],[8,76,4],[12,72,4]],
+  [[0,74,4],[4,81,6],[10,84,2],[12,81,4]], [[0,82,6],[6,81,2],[8,77,8]], [[0,79,4],[4,82,4],[8,81,4],[12,79,4]], [[0,81,8],[8,85,8]]].map(notes);
+const HOME_PROG=[[38,'M'],[35,'m'],[42,'m'],[33,'M'],[38,'M'],[35,'m'],[43,'M'],[33,'M']];   // D Bm F#m A D Bm G A
+const HOME=[
+  [[0,74,4],[4,81,6],[10,79,2],[12,78,4]], [[0,78,6],[6,76,2],[8,74,8]], [[0,73,4],[4,78,4],[8,81,8]], [[0,79,4],[4,76,8],[12,73,4]],
+  [[0,74,4],[4,81,6],[10,85,2],[12,81,4]], [[0,83,6],[6,81,2],[8,78,8]], [[0,79,4],[4,83,4],[8,81,4],[12,79,4]], [[0,81,8],[8,85,8]]].map(notes);
+const SCAT_PROG=[[42,'m'],[38,'M'],[40,'M'],[37,'m'],[42,'m'],[38,'M'],[35,'m'],[37,'M']];   // F#m D E C#m F#m D Bm C#
+const SCAT=[
+  [[0,73,3],[3,76,3],[6,78,6],[12,76,2],[14,73,2]], [[0,74,6],[6,73,2],[8,69,8]], [[0,71,3],[3,76,3],[6,80,6],[12,78,4]], [[0,76,6],[6,75,2],[8,73,8]],
+  [[0,78,3],[3,81,3],[6,85,6],[12,83,2],[14,81,2]], [[0,81,6],[6,80,2],[8,78,8]], [[0,78,3],[3,74,3],[6,83,6],[12,81,4]], [[0,80,8],[8,77,4],[12,80,4]]].map(notes);
+const JAR_PROG=[[40,'M'],[40,'M'],[41,'M'],[40,'M'],[45,'m'],[43,'M'],[41,'M'],[40,'M']];   // E E F E Am G F E, seven beats to the bar: it never sits still
+const JAR=[
+  [[0,76,6],[6,77,2],[8,80,6]], [[0,81,4],[4,80,4],[8,77,2],[10,76,4]], [[0,77,6],[6,81,2],[8,84,6]], [[0,83,4],[4,80,4],[8,76,6]],
+  [[0,84,6],[6,83,2],[8,81,6]], [[0,83,4],[4,79,4],[8,74,6]], [[0,81,4],[4,77,4],[8,72,2],[10,74,4]], [[0,76,8],[8,80,6]]].map(notes);
+const chordBelow=(m,cr,c)=>{ for(let d=3;d<=9;d++){ const x=m-d; if(c.some(k=>((x-cr-k)%12+12)%12===0)) return x; } return m-12; };   // the chord's next note down
+const GALLOP=[0,null,0,0,12,null,0,0,0,null,0,0,12,null,7,10], CLIMB=[0,1,2,3,1,2,3,4,2,3,4,5,4,3,2,1];
 const SONGS={
-  menu:{bpm:72, fade:1.5, step(s,i,t,sp){   // slow ambient drift: pads, sub swells, stray bells
-    const pos=i%16, [r,tn]=MENU_PROG[(i>>4)%4];
-    if(pos===0){ pad(t,tn.map(x=>r+12+x),sp*16,1,s.base,s.bfx); sub(t,r,sp*16,1,s.base); }
-    if((pos%3===0||pos===10) && Math.random()<.6) bell(t,r+24+tn[(Math.random()*tn.length)|0],R(.5,.9),s.base,s.bfx);
+  menu:{bpm:66, hot:1, fade:1.5, step(s,i,t,sp){   // The Spare Jar, waiting: the theme far off, on bells
+    const pos=i%16, bar=(i>>4)%16, [r,q]=THEME_PROG[bar%8], c=CH[q], n=THEME[bar%8][pos];
+    if(pos===0){ pad(t,[r+12,r+12+c[2],r+24+c[1],r+26],sp*16,1,s.base,s.bfx); sub(t,r<36?r+12:r,sp*16,.9,s.base); if(bar>=8) choir(t,c.map(x=>r+24+x),sp*16,.35,s.base,s.bfx); }
+    if(n) bell(t,n[0],.85,s.base,s.bfx); else if(pos%4===2) bell(t,r+36+c[(bar+pos)%3],.2,s.base,s.bfx);
+    if(pos===0&&bar%4===0) timp(t,38,.35,s.base);
   }},
-  play:{bpm:120, step(s,i,t,sp){   // the hunt: arp + pulse; drums and lead join in a fight
-    const pos=i%16, bar=(i>>4)%16, [r,q]=PLAY_PROG[bar%8], c=CH[q], T=[c[0],c[1],c[2],12,c[1]+12,c[2]+12];
-    if(pos===0) pad(t,c.map(x=>r+24+x),sp*16,.8,s.base,s.bfx);
-    if(pos%2===0) bass(t,r+ROLL[pos],sp*1.6,pos%4===0?1:.75,s.base); else bass(t,r+ROLL[pos],sp*.8,.6,s.hot);
-    if(pos===0||pos===8) kick(t,.8,s.base);
-    if(pos===4||pos===12){ kick(t,.6,s.hot); snare(t,.8,s.hot); }
-    if(pos%2===1) hat(t,pos%4===3?.9:.55,false,s.hot);
-    if(bar%4===3 && pos>=13) snare(t,.3+(pos-13)*.2,s.hot);
-    pluck(t,r+24+T[ARP[pos]],(pos%4===0?.9:.6)*(bar<8?.75:1),s.base,s.bfx);
-    const n=bar>=8 && PLAY_MEL[bar%8][pos];
-    if(n){ bell(t,n[0],.45,s.base,s.bfx); lead(t,n[0],n[1]*sp,1,s.hot,s.hfx); }
+  play:{bpm:146, hot:1, step(s,i,t,sp){   // Afterburner: a galloping bass and the theme over the top. The first eight bars run light, then it opens up
+    const pos=i%16, bar=(i>>4)%32, [r,q]=THEME_PROG[bar%8], c=CH[q], sec=bar>>3, T=[0,c[1],c[2],12,12+c[1],12+c[2]], g=GALLOP[pos], n=THEME[bar%8][pos];
+    if(g!=null) bass(t,r+(g===10?c[2]:g),sp*.8,pos%4===0?1:.7,s.base);
+    if(pos%4===0 && !(sec===2&&bar%8<4)) kick(t,.9,s.base);
+    if(pos===4||pos===12) snare(t,.85,s.base);
+    hat(t,pos%4===2?.7:.35,pos%4===2,s.base);
+    if(pos===0){ if(bar%8===0) crash(t,.8,s.base); pad(t,c.map(x=>r+24+x),sp*16,.6,s.base,s.bfx); }
+    if(sec!==1||pos%2===0) pluck(t,r+36+T[CLIMB[pos]],(pos%4===0?.8:.5)*(sec===1?.6:1),s.base,s.bfx);
+    if(sec===0 && (pos===0||pos===6||pos===12)) stab(t,c.map(x=>r+24+x),.8,s.base,s.bfx);
+    if(sec===2 && n) brass(t,n[0]-12,n[1]*sp,1,s.base,s.bfx);
+    if((sec===1||sec===3) && n){ lead(t,n[0],n[1]*sp,1,s.base,s.bfx); if(sec===3) brass(t,chordBelow(n[0],r,c)-12,n[1]*sp,.6,s.base,s.bfx); }
+    if(bar%8===7){ if(pos===0) riser(t,sp*16,1,s.base); if(pos>=8) snare(t,.2+(pos-8)*.08,s.base); }
   }},
-  boss:{bpm:138, hot:1, step(s,i,t,sp){   // the flagship: everything, all the time
-    const pos=i%16, bar=(i>>4)%16, [r,q]=BOSS_PROG[bar%8], c=CH[q];
-    if(pos===0){ pad(t,[r+12+c[1],r+12+c[2],r+24],sp*16,.7,s.base,s.bfx); if(bar%8===0) crash(t,.9,s.base); }
-    bass(t,r+BROLL[pos],sp*.85,pos%4===0?1:.72,s.base);
-    if(pos%4===0||pos===14) kick(t,.95,s.base);
-    if(pos===4||pos===12) snare(t,1,s.base);
-    if(bar%4===3 && pos>=12) snare(t,.35+(pos-12)*.16,s.base);
-    hat(t,pos%2?.45:.8,pos%4===2,s.base);
-    if(pos===0||(pos===10&&bar%2===1)) stab(t,c.map(x=>r+24+x),1,s.base,s.bfx);
-    pluck(t,r+24+[0,c[1],c[2],12][RIFF[pos]],pos%4===0?1:.7,s.base,s.bfx);
-    const n=bar>=8 && BOSS_MEL[bar%8][pos]; if(n) lead(t,n[0],n[1]*sp,1,s.base,s.bfx);
+  grid:{bpm:160, hot:1, step(s,i,t,sp){   // Scatter: the fast one, F sharp minor, everything in threes against the four
+    const pos=i%16, bar=(i>>4)%32, [r,q]=SCAT_PROG[bar%8], c=CH[q], sec=bar>>3, T=[0,c[2],12,12+c[1],12+c[2],24], n=SCAT[bar%8][pos], hit=[0,3,6,8,11,14].includes(pos);
+    bass(t,r+(hit?0:12),sp*.7,hit?.95:.42,s.base);
+    if(pos===0||pos===6||pos===10) kick(t,.9,s.base); if(pos===4||pos===12) snare(t,.95,s.base);
+    hat(t,pos%2?.3:.55,pos===14,s.base);
+    if(hit) pluck(t,r+36+T[(pos+bar)%6],.95,s.base,s.bfx); else if(sec) pluck(t,r+24+T[pos%6],.45,s.base,s.bfx);
+    if(pos===0){ if(bar%8===0) crash(t,.8,s.base); pad(t,c.map(x=>r+12+x),sp*16,.7,s.base,s.bfx); if(sec>=2) choir(t,c.map(x=>r+24+x),sp*16,.6,s.base,s.bfx); }
+    if(n && sec!==0){ if(sec===2) alien(t,n[0],n[1]*sp,1.1,s.base,s.bfx); else lead(t,n[0],n[1]*sp,1,s.base,s.bfx); if(sec===3) brass(t,n[0]-12,n[1]*sp,.6,s.base,s.bfx); }
+    if(bar%4===3&&pos>=12) snare(t,.4+(pos-12)*.12,s.base);
   }},
-  grid:{bpm:150, step(s,i,t,sp){   // the frantic one: see GRID_PROG
-    const pos=i%16, bar=(i>>4)%16, [r,q]=GRID_PROG[bar%8], c=CH[q], T=[0,c[1],c[2],12,c[1]+12,c[2]+12,24];
-    bass(t,r+(pos%2?12:0),sp*.7,pos%4===0?.85:.5,s.base);
-    if(pos%4===0) kick(t,pos===0?.72:.55,s.base);
-    if(pos%4===2) stab(t,c.map(x=>r+24+x),.4,s.base,s.bfx);
-    pluck(t,r+24+T[GRID_ARP[pos]],(pos%2?.55:.85)*(bar%8<2&&bar<8?.7:1),s.base,s.bfx);
-    if(pos===0 && bar%8===0) crash(t,.7,s.base);
-    if(pos===0 && bar%8===7) riser(t,sp*16,1,s.base);
-    if(bar>=8){ if(pos===0) choir(t,c.map(x=>r+12+x),sp*16,.6,s.base,s.bfx);   // the second time round: a low choir, and timpani on the changes
-      if(pos===0||(pos===8&&bar%2)) timp(t,r<38?r+12:r,pos?.45:.6,s.base); }
-    if(pos===4||pos===12) snare(t,.85,s.hot);
-    hat(t,pos%4===2?.8:.38,pos%4===2,s.hot);
-    if(Math.random()<.16) blip(t,[84,87,90,93,96,99][(Math.random()*6)|0],.8,s.hot,s.hfx);
-    const n=bar>=8 && GRID_MEL[bar%8][pos];
-    if(n){ brass(t,n[0]-12,n[1]*sp,.4,s.base,s.bfx); alien(t,n[0],n[1]*sp,1,s.hot,s.hfx); }   // (horns an octave down, always; the alien voice on top in a fight)
+  boss:{bpm:152, hot:1, step(s,i,t,sp){   // A Brain in a Jar: seven beats to the bar and a flat second that grins at you
+    const pos=i%14, bar=Math.floor(i/14)%16, [r,q]=JAR_PROG[bar%8], c=CH[q], n=JAR[bar%8][pos], acc=pos===0||pos===4||pos===8||pos===11;
+    bass(t,r-(r>43?12:0)+(acc?0:pos%2?12:1),sp*.8,acc?1:.55,s.base);
+    if(pos===0||pos===4||pos===11) kick(t,1,s.base); if(pos===8||pos===12) snare(t,.95,s.base); hat(t,acc?.7:.3,pos===12,s.base);
+    if(acc) stab(t,c.map(x=>r+12+x),.8,s.base,s.bfx);
+    if(pos===0){ choir(t,c.map(x=>r+12+x),sp*14,.9,s.base,s.bfx); timp(t,r,.7,s.base); if(bar%8===0) crash(t,.9,s.base); }
+    if(pos===6||pos===10) anvil(t,mtof(64),.5,s.base,s.bfx);
+    if(n){ brass(t,n[0]-12,n[1]*sp,1,s.base,s.bfx); if(bar>=8) alien(t,n[0],n[1]*sp,1,s.base,s.bfx); }
   }},
-  anthem:{bpm:84, hot:1, fade:1.2, step(s,i,t,sp){   // Homecoming: see ANTHEM_PROG
-    const pos=i%16, bar=(i>>4)%16, [cr,q,bs]=ANTHEM_PROG[bar%8], c=CH[q], B=bar>=8, tp=bs<36?bs+12:bs, n=ANTHEM_MEL[bar%8][pos];
-    if(pos===0){ pad(t,c.map(x=>cr+12+x),sp*16,.8,s.base,s.bfx); sub(t,bs,sp*16,B?.95:.9,s.base);
-      if(B) choir(t,c.map(x=>cr+12+x),sp*16,1,s.base,s.bfx);
-      if((bar===8) || (bar===0 && i>=256)) crash(t,.75,s.base); }
-    if(pos===0) timp(t,tp,B?.7:.5,s.base); else if(B && pos===8) timp(t,tp,.5,s.base);
-    if(B && (pos===0||pos===8)) brass(t,bs+12,sp*7.5,.45,s.base,s.bfx);   // (a low line of brass under it all)
-    if((bar===7||bar===15) && pos>=8) snare(t,.12+(pos-8)*.07,s.base);   // a roll into the next phrase
-    if(B && bar!==15 && pos===12) snare(t,.22,s.base);
-    if(bar===15 && pos>=8 && pos%2===0) timp(t,tp,.35+(pos-8)*.06,s.base);
-    if(n){ if(B){ brass(t,n[0],n[1]*sp,1,s.base,s.bfx); brass(t,chordBelow(n[0],cr,c),n[1]*sp,.42,s.base,s.bfx); }
-      else bell(t,n[0],.55,s.base,s.bfx); }
-    if(B && (pos===4||pos===12)) bell(t,cr+24+c[(pos>>2)%3],.28,s.base,s.bfx);   // a glint of bells between
+  anthem:{bpm:92, hot:1, fade:1.2, step(s,i,t,sp){   // Seat's Warm: the theme at last in the major
+    const pos=i%16, bar=(i>>4)%16, [r,q]=HOME_PROG[bar%8], c=CH[q], B=bar>=8, n=HOME[bar%8][pos];
+    if(pos===0){ pad(t,c.map(x=>r+24+x),sp*16,.8,s.base,s.bfx); sub(t,r,sp*16,.9,s.base); timp(t,r<38?r+12:r,B?.7:.45,s.base); if(B) choir(t,c.map(x=>r+24+x),sp*16,.9,s.base,s.bfx); if(bar===8) crash(t,.8,s.base); }
+    if(n){ if(B){ brass(t,n[0],n[1]*sp,1,s.base,s.bfx); brass(t,chordBelow(n[0],r,c),n[1]*sp,.5,s.base,s.bfx); } else { lead(t,n[0]-12,n[1]*sp,.6,s.base,s.bfx); bell(t,n[0],.4,s.base,s.bfx); } }
+    if(B){ if(pos===0||pos===8) kick(t,.6,s.base); if(pos===4||pos===12) snare(t,.35,s.base); }
+    if(bar%8===7&&pos>=8) snare(t,.1+(pos-8)*.06,s.base);
   }},
-  raid:{bpm:100, fade:1, step(s,i,t,sp){   // Raid: see RAID_PROG
-    const pos=i%16, bar=(i>>4)%16, [r,q]=RAID_PROG[bar%8], c=CH[q], L=Math.min(3,i>>6);   // (L: how far it's built, a step every four bars)
-    if(L>=2 || pos%2===0) bass(t,r+RAID_OST[pos],sp*.7,(pos%4===0?.7:.45)*(L?1:.7),s.base);
-    if(pos===0) pad(t,c.map(x=>r+12+x),sp*16,.7,s.base,s.bfx);
-    if(pos%4===2) hat(t,.22,false,s.base);
-    if(L<2 && pos===0 && bar%2===0) bell(t,86,.22,s.base,s.bfx);   // (a sonar ping, while it's still quiet)
-    if(L>=1 && RAID_ANV[pos]) anvil(t,mtof(RAID_ANV[pos]),pos%8===0?.9:.6,s.base,s.bfx);
-    if(L>=2){ if(pos===0||pos===8||(pos===14&&bar%2)) kick(t,.75,s.base); if(pos===4||pos===12) snare(t,.55,s.base); }
-    if(L>=3){ const n=RAID_MEL[bar%8][pos]; if(n) brass(t,n[0],n[1]*sp,.75,s.base,s.bfx);
-      if(pos===0) choir(t,c.map(x=>r+12+x),sp*16,.45,s.base,s.bfx);
-      if(pos===0 && bar%2===0) pipe(t,mtof(r),.8,s.base);
-      if(pos%2) hat(t,.18,false,s.base); }
-    hat(t,pos%2?.3:.5,pos%8===6,s.hot);   // with them close: frantic
-    if(pos%4===2 || pos===15) snare(t,.32,s.hot);
-    if(pos===10||pos===13) anvil(t,mtof(69),.55,s.hot,s.hfx);
-    if(pos===0||pos===8) timp(t,r<38?r+12:r,.5,s.hot);
+  raid:{bpm:128, hot:1, fade:.8, step(s,i,t,sp){   // Burn Run: launches and tunnels. C minor on one note, building every four bars
+    const pos=i%16, bar=(i>>4)%16, L=Math.min(3,i>>6), [r,q]=[[36,'m'],[36,'m'],[44,'M'],[37,'M']][bar%4], c=CH[q];   // Cm Cm Ab Db
+    bass(t,(r>40?r-12:r)+(pos%8===6?12:pos%8===3?7:0),sp*.75,pos%4===0?1:.6,s.base);
+    if(pos%4===0) kick(t,.55+L*.12,s.base); hat(t,pos%2?.25:.45,L>1&&pos%4===2,s.base);
+    if(pos===0) pad(t,c.map(x=>r+12+x),sp*16,.9,s.base,s.bfx);
+    if(L>=1){ if(pos===4||pos===12) snare(t,.7,s.base); pluck(t,r+36+[0,c[1],c[2],12][(pos*3)%4],.65,s.base,s.bfx); }
+    if(L>=2 && [0,3,6,10].includes(pos)) stab(t,c.map(x=>r+24+x),.75,s.base,s.bfx);
+    if(L>=3){ if(pos===0) brass(t,r+24+c[2],sp*7,.9,s.base,s.bfx); if(pos===8) brass(t,r+24+(bar%2?c[1]:12),sp*7,.9,s.base,s.bfx); if(pos===0||pos===10||pos===13) timp(t,r,.6,s.base); }
+    if(bar%4===3&&pos===0) riser(t,sp*16,.9,s.base);
   }},
   sting:{bpm:120, hot:1, fade:.01}   // one-shot jingles schedule their own notes
 };
