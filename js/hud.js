@@ -14,12 +14,14 @@ export class Hud {
   draw(G, cam, dt, t) {
     const c = this.c, S = this.S, L0 = this.L, L = S === 1 ? L0 : { portrait: L0.portrait, top: L0.top / S, focal: L0.focal / S }, W = L0.W / S, H = (L0.H - L0.dash) / S; c.setTransform(this.dpr * S, 0, 0, this.dpr * S, 0, 0); c.clearRect(0, 0, W, H + 20); if (G.mode === 'title') return; const cx = this.cx, cy = this.cy, P = G.player; c.lineJoin = 'round'; c.textAlign = 'center';
     const text = (s, x, y, col, size = 10, w = 600) => { c.font = `${w} ${size}px ${FONT}`; c.fillStyle = 'rgba(2,4,10,.6)'; c.fillText(s, x + 1, y + 1); c.fillStyle = col; c.fillText(s, x, y); };
-    if (G.mode !== 'cine') {
+    if (G.mode !== 'cine' && G.mode !== 'pod') {
       const rx = W / 2 - 26, y0 = L.top + (L.portrait ? 96 : 60), y1 = H - 18, ry = Math.min(cy - y0, y1 - cy);
       const arrow = (q, col, big, label) => { let a = Math.atan2(-q.vy, q.vx); if (Math.abs(q.vx) + Math.abs(q.vy) < 0.01) a = Math.PI / 2; const x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry, s = big ? 11 : 7.5; c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(s, 0); c.lineTo(-s * 0.7, s * 0.85); c.lineTo(-s * 0.25, 0); c.lineTo(-s * 0.7, -s * 0.85); c.closePath(); c.fillStyle = col; c.shadowColor = col; c.shadowBlur = 8; c.fill(); c.restore(); if (label) text(label, x - Math.cos(a) * 20, y - Math.sin(a) * 20 + 3, col, 9); };
       const off = q => q.z < 1 || q.x < 14 || q.x > W - 14 || q.y < L.top + 40 || q.y > H - 6;
       // friends
       for (const f of G.friends) { if (!f.alive) continue; const q = this.at(f.pos, cam); if (off(q)) { if (f.vip) arrow(q, COL.good, false); continue; } const s = clamp((f.r || 8) / q.z * L.focal * 1.1, 7, f.vip ? 90 : 26); c.strokeStyle = 'rgba(77,255,166,.65)'; c.lineWidth = 1.3; c.beginPath(); for (const [i, j] of [[-1, 1], [1, 1]]) { c.moveTo(q.x + i * s, q.y + j * s * 0.7 - 5); c.lineTo(q.x + i * s, q.y + j * s * 0.7); c.lineTo(q.x + i * (s - 5), q.y + j * s * 0.7); } c.stroke(); if (f.name && q.d > (f.vip ? 200 : 60)) text(f.name.toUpperCase(), q.x, q.y + s * 0.7 + 12, 'rgba(120,255,190,.85)', 8.5); }
+      // escape pods worth catching
+      for (const f of G.podl) { const q = this.at(f.pos, cam), col = f.ours ? COL.good : COL.gold; if (q.d > 1100) continue; if (off(q)) { if (q.d < 500) arrow(q, col, false); continue; } c.strokeStyle = col; c.lineWidth = 1.6; c.beginPath(); c.arc(q.x, q.y, 9 + Math.sin(t * 7) * 1.5, 0, TAU); c.stroke(); text('POD', q.x, q.y + 21, col, 8.5); }
       // foes
       const T = G.target;
       for (const f of G.foes) { if (!f.alive || f.hide) continue; const q = this.at(f.pos, cam); if (off(q)) { if (q.d < 2600 || f.key) arrow(q, f.kind === 'seeker' ? COL.amber : COL.hot, f === T || f.cap); continue; }

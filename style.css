@@ -102,3 +102,8 @@ dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; margin-botto
 .desk .mission:hover:not(.sel) { background: rgba(18, 28, 54, .95); border-color: #5a71ad; } .desk .row button:hover { border-color: var(--laser); } .desk .main:hover { background: #8ff6ff; } .desk .card .keys { font-size: 13px; line-height: 1.6; }
 @media (max-height: 700px) { .desk .mission { min-height: 42px; } .desk #title { padding: 22px 32px 20px; } }
 .desk .foot .row button { font-size: 12px; padding: 0 4px; white-space: nowrap; }
+
+/* in the escape pod: a porthole. On foot: no cockpit, so no dashboard keys */
+#port { display: none; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 44%, transparent 0 min(40vw, 36vh), #ffb347 calc(min(40vw, 36vh) + 1px) calc(min(40vw, 36vh) + 4px), #1b2029 calc(min(40vw, 36vh) + 5px) calc(min(40vw, 36vh) + 26px), #2c3442 calc(min(40vw, 36vh) + 27px) calc(min(40vw, 36vh) + 32px), #0a0d14 calc(min(40vw, 36vh) + 33px)); }
+.pod.play #port { display: block; } .pod #pad, .pod #tip, .pod .keys2, .deck .keys2 { display: none !important; }
+.deck #comms { max-width: 420px; } .deck #banner { top: 24%; }

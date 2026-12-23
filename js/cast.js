@@ -31,6 +31,7 @@ export const VR_CAST={
   flight:{name:'Home Guard', face:'chief', side:'ally', v:{f:184,w:'sawtooth',fs:1.07,lp:2400,br:.12}},   // Earth's three escort fighters
   fleet:{name:'Home Fleet', face:'chief', side:'ally', v:{f:122,w:'sawtooth',fs:.98,lp:1900,br:.14}},     // the captains of Earth's warships, in the line
   news:{name:'Earth News', face:'chief', side:'post', v:{f:176,w:'square',fs:1.05,lp:2700,br:.06}},     // a reporter on the waterfront, the night the war ends
+  marine:{name:'Sgt. Doyle', face:'chief', side:'ally', v:{f:104,w:'sawtooth',fs:.9,lp:1700,br:.2}},   // the Resolute's marines
   hauler:{name:'Hauler', face:'chief', side:'post', v:{f:132,w:'square',fs:.96,lp:1800,br:.12}},   // whichever ore hauler is in trouble
   // reaver clan captains: each pack is led by one, and they all have something to say
   shard:   {name:'Shardlord Vex',      face:'shard',    v:{f:290,w:'triangle',fs:1.35,ring:150,lp:3000},

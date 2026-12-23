@@ -11,7 +11,7 @@ One year after the war, someone is flying reaver ships again. "You broke a jar. 
 1. **The Drift**: launch from Kestrel Station, learn the ship, meet the first raiders.
 2. **The Ore Run**: escort the hauler *Patient Mule* through an asteroid lane to the jump gate.
 3. **Ember Reach**: three warp beacons, each on a fuse.
-4. **The Line**: two cruisers, proton torpedoes, and the *Resolute* to protect.
+4. **The Line**: a cruiser to sink, then boarders on the *Resolute*. You fight them on foot, in first person, and fly back out for the second cruiser.
 5. **The Spare Jar**: break the flagship's shield, fly down its throat, find the jar.
 
 Checkpoints are saved, so you can stop and carry on later.
@@ -28,11 +28,23 @@ Checkpoints are saved, so you can stop and carry on later.
 | Pause | top right | P or Esc |
 | Full screen | | F |
 
+On foot, in mission 4:
+
+| | Phone | Computer |
+|---|---|---|
+| Walk | left thumb | WASD |
+| Look | right thumb (you can drag from FIRE too) | mouse, or left and right arrows |
+| Fire | FIRE | click |
+| Grenade | NADE | right-click, E or G |
+| Dash | DASH | Space or Shift |
+
 You fly like a real spaceship: turning only turns the nose, and you keep drifting the way you were going until you pulse BOOST in a new direction. The white ring shows where you're drifting. BRAKE brings you to a dead stop, which makes you an easy target. You can fly the missions in any order, or skip one from the pause menu.
 
 One tap of FIRE is one blast, and one blast kills most reavers from a long way off. The pause menu has inverted pitch. On an iPhone, Share → Add to Home Screen gives you the full screen.
 
-A gunship's purple shield soaks up several blasts; one missile cracks it at once. Wardens (blue) shoot missiles out of the air: use lasers.
+A gunship's purple shield soaks up several blasts; one missile cracks it at once. Wardens (blue) shoot missiles out of the air: use lasers. Tankers are flying fuel: hit one and everything near it goes too.
+
+If your ship is destroyed you eject, and a fresh one brings you back into the same fight, twice per checkpoint. Some reaver pilots eject too: fly through their pods to top up shield, missiles and boost.
 
 ## Run it locally
 
@@ -50,6 +62,7 @@ Then open http://localhost:8000. Three.js loads from a CDN, so you need to be on
 |---|---|
 | `js/main.js` | Screen layout, menus, saving, the frame loop |
 | `js/game.js` | Flight, weapons, enemy pilots, asteroids, damage |
+| `js/deck.js` | The fight on foot: the ship's deck, boarders, marines, rifle and grenades |
 | `js/missions.js` | The five missions, their places and dialogue |
 | `js/cockpit.js` | The canopy, dashboard and cracked glass |
 | `js/hud.js` | Reticle, brackets and arrows, and the dashboard screens |
