@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Void Reavers 2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="Void Reavers from the pilot's seat: a 3D space shooter made for a phone held upright.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Void Reavers 2">
+<meta name="theme-color" content="#05060d">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="safe"></div>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+<div id="pad">
+  <div id="stick"><i></i></div>
+  <button data-k="brake" tabindex="-1">Brake</button>
+  <button data-k="boost" tabindex="-1">Boost</button>
+  <button data-k="trp" tabindex="-1" hidden>Torp</button>
+  <button data-k="msl" tabindex="-1" hidden>Missile</button>
+  <button data-k="fire" tabindex="-1">Fire</button>
+</div>
+<div id="bar"><p id="obj"></p><button id="pbtn" aria-label="Pause"><i></i></button></div>
+<div id="comms" role="status"><img alt=""><div><b></b><span></span></div></div>
+<div id="guard" hidden><b></b><div><i></i></div></div>
+<div id="banner"></div>
+<p id="tip"></p>
+<p id="check">Checkpoint</p>
+<div id="flash"></div>
+
+<section class="screen" id="title">
+  <header><h1><span>Void</span> <span>Reavers <b>2</b></span></h1><p>From the pilot's seat</p></header>
+  <div class="foot">
+    <div id="missions" class="scroll"></div>
+    <p id="brief"></p>
+    <button id="go" class="main">Launch</button>
+    <div class="row"><button id="over" class="ghost" hidden>Start over</button><button id="music2" class="tog">Music</button><button id="sfx2" class="tog">Sound</button></div>
+  </div>
+</section>
+
+<section class="screen card" id="win" hidden><div>
+  <h2></h2><div class="rank"></div><dl></dl>
+  <button id="next" class="main">Next mission</button>
+  <div class="row"><button id="again" class="ghost">Fly it again</button><button id="wquit" class="ghost">Missions</button></div>
+</div></section>
+
+<section class="screen card" id="fail" hidden><div>
+  <h2></h2><p></p>
+  <button id="retry" class="main">Try again</button>
+  <div class="row"><button id="fquit" class="ghost">Missions</button></div>
+</div></section>
+
+<section class="card" id="pause" hidden><div>
+  <h2>Paused</h2>
+  <button id="resume" class="main">Resume</button>
+  <div class="row"><button id="restart" class="ghost">Restart checkpoint</button><button id="quit" class="ghost">Missions</button></div>
+  <div class="row"><button id="music" class="tog">Music</button><button id="sfx" class="tog">Sound</button></div>
+  <div class="row"><button id="auto" class="tog">Auto-fire</button><button id="invert" class="tog">Invert pitch</button></div>
+  <p class="keys">Mouse or arrows steer. Space or click fires, E missile, Q torpedo, Shift boost, X brake, P pause.</p>
+</div></section>
+<noscript>Void Reavers 2 needs JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

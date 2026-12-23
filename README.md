@@ -1,0 +1,58 @@
+# Void Reavers 2
+
+Void Reavers, from the pilot's seat. A 3D space shooter for the browser, made first for a phone held upright: the window on top, the dashboard under your thumbs.
+
+**Play it:** https://mjweiss1936-design.github.io/void-reavers-2/
+
+One year after the war, someone is flying reaver ships again. "You broke a jar. I keep spares."
+
+## The five missions
+
+1. **The Drift**: launch from Kestrel Station, learn the ship, meet the first raiders.
+2. **The Ore Run**: escort the hauler *Patient Mule* through an asteroid lane to the jump gate.
+3. **Ember Reach**: three warp beacons, each on a fuse.
+4. **The Line**: two cruisers, proton torpedoes, and the *Resolute* to protect.
+5. **The Spare Jar**: break the flagship's shield, fly down its throat, find the jar.
+
+Checkpoints are saved, so you can stop and carry on later.
+
+## Controls
+
+| | Phone | Computer |
+|---|---|---|
+| Steer | drag anywhere that isn't a button | mouse, arrows or WASD |
+| Lasers | FIRE | Space or click |
+| Missile | MISSILE (wait for LOCK) | E or right-click |
+| Torpedo | TORP (missions 4 and 5) | Q |
+| Boost / brake | BOOST / BRAKE | Shift / X |
+| Pause | top right | P or Esc |
+
+Keep your thumb on FIRE and slide it to another button to do both at once. The pause menu has auto-fire and inverted pitch. On an iPhone, Share → Add to Home Screen gives you the full screen.
+
+Your lasers can't hurt a gunship until its purple shield is down: crack it with a missile. Wardens (blue) shoot missiles out of the air: use lasers.
+
+## Run it locally
+
+It's plain files with no build step, but it needs a web server (browsers won't load modules from `file://`):
+
+```
+python -m http.server 8000
+```
+
+Then open http://localhost:8000. Three.js loads from a CDN, so you need to be online.
+
+## What's where
+
+| File | What it does |
+|---|---|
+| `js/main.js` | Screen layout, menus, saving, the frame loop |
+| `js/game.js` | Flight, weapons, enemy pilots, asteroids, damage |
+| `js/missions.js` | The five missions, their places and dialogue |
+| `js/cockpit.js` | The canopy, dashboard and cracked glass |
+| `js/hud.js` | Reticle, brackets and arrows, and the dashboard screens |
+| `js/models.js` | Every ship and station, built in code |
+| `js/sky.js` | Nebulae, suns, planets and the black hole |
+| `js/fx.js` | Bolts, trails, explosions, debris, hyperspace |
+| `js/input.js` | Touch, mouse and keyboard |
+| `js/comms.js` | The radio |
+| `js/cast.js`, `js/vr-audio.js` | Portraits, lines, music and sound from the first Void Reavers |
