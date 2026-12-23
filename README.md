@@ -27,6 +27,8 @@ Checkpoints are saved, so you can stop and carry on later.
 | Boost / brake | BOOST / BRAKE | Shift / X |
 | Pause | top right | P or Esc |
 
+You fly like a real spaceship: turning only turns the nose, and you keep drifting the way you were going until you pulse BOOST in a new direction. The white ring shows where you're drifting. BRAKE brings you to a dead stop, which makes you an easy target. You can fly the missions in any order, or skip one from the pause menu.
+
 One tap of FIRE is one blast, and one blast kills most reavers from a long way off. The pause menu has inverted pitch. On an iPhone, Share → Add to Home Screen gives you the full screen.
 
 A gunship's purple shield soaks up several blasts; one missile cracks it at once. Wardens (blue) shoot missiles out of the air: use lasers.
