@@ -27,7 +27,7 @@ export class Cockpit {
     // panel face, darker under the hood
     const pf = (y0, y1, k) => l.skin([[P(-20, y0, -1), P(W + 20, y0, -1), P(W + 20, y1, -1), P(-20, y1, -1)], [P(-20, y0, -1.05), P(W + 20, y0, -1.05), P(W + 20, y1, -1.05), P(-20, y1, -1.05)]], k); pf(lip + 4, lip + 20, K); pf(lip + 20, H + 40, D);
     // screens, with bezels
-    const cut = [[0, m.a], [m.a, m.b], [m.b, 1]]; cut.forEach(([a, b], i) => { const x0 = m.x + a * m.w + 3, x1 = m.x + b * m.w - 3, y0 = m.y, y1 = m.y + m.h, q = (x, y) => P(x, y, -0.985), bz = px * 5.2; for (const [s, e] of [[q(x0, y0), q(x1, y0)], [q(x1, y0), q(x1, y1)], [q(x1, y1), q(x0, y1)], [q(x0, y1), q(x0, y0)]]) h.beam(s, e, bz, 0.03, i === 1 ? B : A);
+    const cut = [[0, m.a], [m.a, m.b], [m.b, 1]]; cut.forEach(([a, b], i) => { const x0 = m.x + a * m.w + 3, x1 = m.x + b * m.w - 3, y0 = m.y, y1 = m.y + m.h, q = (x, y) => P(x, y, -0.985), bz = px * 5.2; for (const [s, e] of [[q(x0, y0), q(x1, y0)], [q(x1, y0), q(x1, y1)], [q(x1, y1), q(x0, y1)], [q(x0, y1), q(x0, y0)]]) h.beam(s, e, bz, L.desk ? 0.008 : 0.03, i === 1 ? B : A);
       for (const [x, y] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) { const c = q(x, y); h.cyl([c[0], c[1], c[2]], [c[0], c[1], c[2] + bz * 2], bz * 0.8, bz * 0.65, 6, CU); }
       const g = new THREE.PlaneGeometry(X(x1, -0.985) - X(x0, -0.985), Y(y0, -0.985) - Y(y1, -0.985)), uv = g.attributes.uv, u0 = a + 3 / m.w, u1 = b - 3 / m.w; for (let k = 0; k < 4; k++) uv.setX(k, uv.getX(k) ? u1 : u0); const s = new THREE.Mesh(g, this.scr); s.position.set(X((x0 + x1) / 2, -0.985), Y((y0 + y1) / 2, -0.985), -0.985); this.g.add(s); });
     // the lower panel: seams, screws, a copper line, a few switches

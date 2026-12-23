@@ -88,3 +88,17 @@ dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; margin-botto
 .small .card > div { max-width: 560px; padding: 12px 14px; } .small h1 { font-size: 25px; } .small .card > div { position: relative; } .small .rank { position: absolute; right: 16px; top: 12px; font-size: 56px; } .small dl { margin-right: 74px; } .small h2 { margin-bottom: 8px; font-size: 18px; } .small .card p { margin-bottom: 8px; } .small dl { margin-bottom: 8px; font-size: 12px; gap: 0 12px; }
 @media (max-height: 610px) { body:not(.land) #brief { min-height: 0; margin: 7px 2px; font-size: 11.5px; } body:not(.land) .mission { min-height: 40px; } }
 @media (prefers-reduced-motion: reduce) { #banner.show { animation-timing-function: step-end; } }
+
+/* a laptop or desktop: bigger type, the keys on the empty ends of the dashboard, and no pointer in the way */
+.keys2 { display: none; position: fixed; pointer-events: none; bottom: calc(var(--dash) * .2); grid-template-columns: auto auto; gap: 9px 12px; align-items: center; font-size: 13px; color: var(--dim); }
+.wide.play:not(.touch) .keys2 { display: grid; } .keys2 b { justify-self: start; padding: 3px 9px; font-size: 12.5px; color: var(--ink); border: 1px solid #33436f; background: #0b1022; }
+.kl { left: 5%; } .kr { right: 5%; } body:not(.arms) .km, body:not(.torps) .kt { display: none; }
+.desk.play:not(.held):not(.touch) #pad { cursor: none; }
+.desk #bar { padding: 0 12px 0 20px; } .desk #obj { font-size: 16px; } .desk #check { font-size: 14px; right: 70px; }
+.desk #comms { left: 18px; max-width: 560px; width: min(42vw, 560px); padding: 9px 14px 9px 9px; gap: 13px; } .desk #comms img { width: 68px; height: 68px; } .desk #comms b { font-size: 13px; } .desk #comms span { font-size: 15.5px; }
+.desk #tip { font-size: 16px; width: min(60vw, 560px); padding: 10px 16px; } .desk #banner b { font-size: clamp(38px, 4vw, 60px); } .desk #banner span { font-size: 17px; }
+.desk #guard { width: 260px; margin-left: -130px; top: calc(var(--win) - 32px); } .desk #guard b { font-size: 13px; } .desk #guard div { height: 6px; }
+.desk #title { padding: 34px 40px 30px; } .desk .foot, .desk .card > div { max-width: 520px; } .desk .card > div { padding: 26px 26px 24px; } .desk .mission { min-height: 50px; } .desk .mission b { font-size: 15.5px; } .desk .mission small { font-size: 12.5px; } .desk #brief { font-size: 14.5px; } .desk .row button { font-size: 13.5px; }
+.desk .mission:hover:not(.sel) { background: rgba(18, 28, 54, .95); border-color: #5a71ad; } .desk .row button:hover { border-color: var(--laser); } .desk .main:hover { background: #8ff6ff; } .desk .card .keys { font-size: 13px; line-height: 1.6; }
+@media (max-height: 700px) { .desk .mission { min-height: 42px; } .desk #title { padding: 22px 32px 20px; } }
+.desk .foot .row button { font-size: 12px; padding: 0 4px; white-space: nowrap; }

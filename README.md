@@ -20,12 +20,13 @@ Checkpoints are saved, so you can stop and carry on later.
 
 | | Phone | Computer |
 |---|---|---|
-| Steer | drag anywhere that isn't a button | mouse, arrows or WASD |
-| Lasers | FIRE | Space or click |
-| Missile | MISSILE (wait for LOCK) | E or right-click |
-| Torpedo | TORP (missions 4 and 5) | Q |
-| Boost / brake | BOOST / BRAKE | Shift / X |
+| Steer | drag anywhere that isn't a button | mouse or arrow keys (A and D also turn) |
+| Lasers | FIRE | click or Space |
+| Missile | MISSILE (wait for LOCK) | right-click or E |
+| Torpedo | TORP (missions 4 and 5) | Q or middle-click |
+| Boost / brake | BOOST / BRAKE | W / S (or Shift / X) |
 | Pause | top right | P or Esc |
+| Full screen | | F |
 
 You fly like a real spaceship: turning only turns the nose, and you keep drifting the way you were going until you pulse BOOST in a new direction. The white ring shows where you're drifting. BRAKE brings you to a dead stop, which makes you an easy target. You can fly the missions in any order, or skip one from the pause menu.
 

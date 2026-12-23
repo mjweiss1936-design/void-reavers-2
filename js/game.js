@@ -26,7 +26,7 @@ export const TYPES = {
 };
 
 export function createGame({ scene, cam, sky, hud, comms, ui, touch, low }) {
-  const st = new Streaks(scene, 1300), pt = new Particles(scene, low ? 1100 : 1700), db = new Debris(scene, 90), dust = new Dust(scene, 620), junk = new Junk(scene, low ? 22 : 30), clouds = new Clouds(scene, low ? 34 : 46);
+  const st = new Streaks(scene, 1300), pt = new Particles(scene, low ? 1100 : 1700), db = new Debris(scene, 90), dust = new Dust(scene, low ? 620 : 900), junk = new Junk(scene, low ? 22 : 30), clouds = new Clouds(scene, low ? 34 : 46);
   const lamp = new THREE.PointLight('#ffb070', 0, 900, 1.1); scene.add(lamp); scene.fog = new THREE.FogExp2('#000', 0);
   const G = { mode: 'title', t: 0, foes: [], friends: [], solids: [], rocks: [], bolts: [], shots: [], beams: [], props: [], target: null, targetD: 0, lockT: 0, lockNeed: 0.7, onTarget: false, leadPt: null, mark: null, markName: '', score: 0, mult: 1, chain: 0, chainT: 0, time: 0, fired: 0, landed: 0, kills: 0, hits: 0, recoil: 0, shake: 0, stick: { x: 0, y: 0, m: 0 }, btn: {}, lightK: 1, slow: 0, home: V(), bound: 1500, script: null, wait: null, room: null, run: null,
     clock() { const s = Math.floor(this.time); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); } };
