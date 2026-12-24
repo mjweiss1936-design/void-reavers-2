@@ -69,6 +69,7 @@ h1 b { color: var(--hot); text-shadow: 0 0 22px var(--hot); }
 #missions { display: grid; gap: 5px; }
 .mission { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 42px; padding: 3px 12px; text-align: left; background: rgba(11, 16, 34, .86); border-left: 3px solid #2c3a63; }
 .mission i { font-style: normal; font-weight: 700; color: var(--dim); } .mission span { flex: 1; } .mission b, .mission small { display: block; line-height: 1.25; } .mission b { font-size: 13.5px; } .mission small { font-size: 11px; color: var(--dim); }
+.foot2 { border-left-color: var(--hot, #ff4d6d); margin-left: 14px; width: calc(100% - 14px); }
 .mission em { font-style: normal; font-weight: 700; font-size: 17px; color: #ffd75e; } .mission.sel { border-color: var(--laser); background: rgba(20, 40, 66, .92); } .mission.sel i { color: var(--laser); } .mission:disabled { opacity: .5; cursor: default; }
 #brief { min-height: 4.2em; margin: 10px 2px; font-size: 12.5px; line-height: 1.4; }
 .main { display: block; width: 100%; min-height: 56px; font-size: 18px; font-weight: 700; letter-spacing: .08em; background: var(--laser); color: #04121a; } .main:active { background: #b6faff; }
@@ -107,3 +108,4 @@ dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; margin-botto
 #port { display: none; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 44%, transparent 0 min(40vw, 36vh), #ffb347 calc(min(40vw, 36vh) + 1px) calc(min(40vw, 36vh) + 4px), #1b2029 calc(min(40vw, 36vh) + 5px) calc(min(40vw, 36vh) + 26px), #2c3442 calc(min(40vw, 36vh) + 27px) calc(min(40vw, 36vh) + 32px), #0a0d14 calc(min(40vw, 36vh) + 33px)); }
 .pod.play #port { display: block; } .pod #pad, .pod #tip, .pod .keys2, .deck .keys2 { display: none !important; }
 .deck #comms { max-width: 420px; } .deck #banner { top: 24%; }
+.small #missions { grid-template-columns: 1fr 1fr; } .small .mission { min-height: 32px; } .small .mission small { display: none; } .small .foot2 { margin-left: 0; width: 100%; }

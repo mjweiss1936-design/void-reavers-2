@@ -24,7 +24,8 @@ Checkpoints are saved, so you can stop and carry on later.
 | Lasers | FIRE | click or Space |
 | Missile | MISSILE (wait for LOCK) | right-click or E |
 | Torpedo | TORP (missions 4 and 5) | Q or middle-click |
-| Boost / brake | BOOST / BRAKE | W / S (or Shift / X) |
+| Boost (forward thruster) | BOOST | W or Shift |
+| Brake, then reverse | BRAKE (keep holding to back up) | S or X |
 | Pause | top right | P or Esc |
 | Full screen | | F |
 
@@ -38,7 +39,7 @@ On foot, in mission 4:
 | Grenade | NADE | right-click, E or G |
 | Dash | DASH | Space or Shift |
 
-You fly like a real spaceship: turning only turns the nose, and you keep drifting the way you were going until you pulse BOOST in a new direction. The white ring shows where you're drifting. BRAKE brings you to a dead stop, which makes you an easy target. You can fly the missions in any order, or skip one from the pause menu.
+You fly like a real spaceship: turning only turns the nose, and you keep drifting the way you were going until you pulse BOOST in a new direction. The white ring shows where you're drifting. BOOST is the only thing that moves you forward; when its tank runs dry it pushes at half strength. BRAKE fires the reverse thrusters: they bring you to a dead stop (an easy target), and if you keep holding they fly you backwards. You can fly the missions in any order, or skip one from the pause menu. "Boarders on deck" in the mission list, or the button in the pause menu, jumps straight to the fight on foot.
 
 One tap of FIRE is one blast, and one blast kills most reavers from a long way off. The pause menu has inverted pitch. On an iPhone, Share → Add to Home Screen gives you the full screen.
 
